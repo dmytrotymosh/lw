@@ -1,0 +1,20 @@
+.userInfo {
+  border: 1px solid black;
+  border-radius: 10px;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+}
+
+.userInfo td {
+  padding: 12px;
+  border-bottom: 1px solid black;
+}
+
+.userInfo tr:last-child td {
+  border-bottom: none;
+}
+
+#actionButton {
+  width: 100%;
+}

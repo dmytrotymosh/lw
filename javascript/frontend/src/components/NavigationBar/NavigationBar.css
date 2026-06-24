@@ -1,0 +1,8 @@
+nav {
+  padding: 20px 0;
+  display: flex;
+}
+
+.navItem {
+  margin-right: 20px;
+}

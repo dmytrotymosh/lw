@@ -1,0 +1,15 @@
+.commentWrapper {
+  background-color: transparent;
+  padding: 16px;
+  border: 1px solid black;
+  border-radius: 10px;
+}
+
+.commentText {
+  margin: 10px 0;
+  font-size: 18px;
+}
+
+.additionalInfo {
+  font-size: 14px;
+}

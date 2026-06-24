@@ -1,0 +1,20 @@
+.postPreviewWrapper {
+  /* background-color: red; */
+  padding: 20px;
+  border: 1px solid black;
+  border-radius: 10px;
+}
+
+.postPreviewWrapper a {
+  font-size: 28px;
+  text-decoration: none;
+  color: navy;
+}
+
+.authorInfo {
+  font-size: 18px;
+}
+
+.contentPreview {
+  color: rgba(0, 0, 0, .7);
+}

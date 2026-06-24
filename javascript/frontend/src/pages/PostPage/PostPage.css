@@ -1,0 +1,28 @@
+.backButton {
+  background-color: transparent;
+  border: none;
+  color: blue;
+  text-decoration: underline;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 0;
+}
+
+.commentsList {
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+  padding: 0;
+  margin: 20px 0;
+  gap: 16px;
+}
+
+.commentsTitle {
+  text-align: center;
+  font-size: 24px;
+}
+
+.noCommentsMessage {
+  text-align: center;
+  margin: 20px 0;
+}

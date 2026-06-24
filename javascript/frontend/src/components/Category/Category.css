@@ -1,0 +1,36 @@
+.category-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 10px 20px;
+  margin: 6px;
+
+  border: 1px solid black;
+  border-radius: 8px;
+
+  position: relative;
+
+  background: white;
+}
+
+.category-actions {
+  display: none;
+  gap: 4px;
+}
+
+.category-item:hover .category-actions {
+  display: inline-flex;
+}
+
+.category-actions button {
+  font-size: 12px;
+  padding: 2px 6px;
+  cursor: pointer;
+}
+
+.category-item input {
+  font-size: 14px;
+  padding: 2px 4px;
+  width: 120px;
+}

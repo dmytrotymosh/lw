@@ -1,0 +1,95 @@
+body {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  font-family: sans-serif;
+}
+
+input, select {
+  box-sizing: border-box;
+  height: 40px;
+  padding: 6px 8px;
+}
+
+input[type="radio"] {
+  height: 20px;
+}
+
+.errorlist {
+  margin: 0;
+  padding-left: 24px;
+}
+
+.navigation {
+  display: flex;
+  justify-content: center;
+}
+
+.container {
+  width: min(1200px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* background-color: brown; */
+}
+
+.navigation__list {
+  display: flex;
+  flex-direction: row;
+  list-style: none;
+}
+
+.navigation__item {
+  margin-right: 40px;
+}
+
+.navigation__link {
+  text-decoration: none;
+}
+
+.data {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 40px;
+}
+
+.data tr {
+  border-bottom: 1px solid rgba(0, 0, 0, .3);
+}
+
+.data tr:last-child {
+  border-bottom: none;
+}
+
+.data th,
+.data td {
+  text-align: center;
+  padding: 10px;
+}
+
+.form {
+  width: 600px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 40px;
+}
+
+.form__row {
+  display: flex;
+  align-items: center;
+}
+
+.row__label {
+  width: 120px;
+}
+
+.form__row input,
+.form__row select {
+  flex: 1;
+}
+
+.errorlist li {
+  color: red;
+}

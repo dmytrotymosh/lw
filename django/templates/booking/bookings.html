@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+{% block title %}Події{% endblock title %}
+{% block content %}
+  <form action="/bookings/" method="post" class="form">
+    {% csrf_token %}
+    <div class="form__row">
+      <label for="id_guest" class="row__label">
+        Гість
+      </label>
+      {{ form.guest }}
+    </div>
+    <div class="form__row">
+      <label for="id_category" class="row__label">
+        Категорія
+      </label>
+      {{ form.category }}
+    </div>
+    <div class="form__row">
+      <label for="id_start_date" class="row__label">
+        Заселення
+      </label>
+      {{ form.start_date }}
+    </div>
+    <div class="form__row">
+      <label for="id_end_date" class="row__label">
+        Виїзд
+      </label>
+      {{ form.end_date }}
+    </div>
+    <div class="form__row">
+      <label for="id_status" class="row__label">
+          Статус
+      </label>
+      {{ form.status }}
+    </div>
+    <button
+      type="submit"
+      name="action"
+      value="search"
+    >
+      Знайти кімнати
+    </button>
+
+    {% if available_rooms %}
+      <div class="form__row">
+        <label for="id_room" class="row__label">
+          Кімната
+        </label>
+        {{ form.room }}
+      </div>
+      <button
+        type="submit"
+        name="action"
+        value="create"
+      >
+        Створити бронювання
+      </button>
+    {% endif %}
+
+    {% if error_message %}
+      <p>{{ error_message }}</p>
+    {% endif %}
+</form>
+
+<table class="data">
+  <tr>
+    <th>Гість</th>
+    <th>Кімната</th>
+    <th>Статус</th>
+    <th>Заїзд</th>
+    <th>Виїзд</th>
+    <th colspan="2">
+      Дії
+    </th>
+  </tr>
+{% for booking in bookings %}
+  <tr>
+    <td>
+      {{ booking.guest }}
+    </td>
+    <td>
+      {{ booking.room }}
+    </td>
+    <td>
+      {{ booking.get_status_display }}
+    </td>
+    <td>
+      {{ booking.start_date|date:"d.m.Y" }}
+    </td>
+    <td>
+      {{ booking.end_date|date:"d.m.Y" }}
+    </td>
+    <td class="actions">
+      <form action="/bookings/delete/{{ booking.id }}/" method="post" style="display:inline;">
+        {% csrf_token %}
+        <button type="submit">Видалити</button>
+      </form>
+    </td>
+    <td class="actions">
+      <button type="button">
+        <a href="/bookings/update/{{ booking.id }}">Оновити</a>
+      </button>
+    </td>
+  </tr>
+{% endfor %}
+</table>
+{% endblock content %}

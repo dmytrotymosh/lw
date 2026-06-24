@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Update room{% endblock title %}
+{% block content %}
+  <form action="/rooms/update/{{ id }}/" method="post" class="form">
+    {% csrf_token %}
+    {{ form.number.errors }}
+    <div class="form__row">
+      <label for="number" class="row__label">Номер</label>
+      <input type="number" name="number" id="number" value="{{ form.number.value|default_if_none:'' }}">
+    </div>
+    {{ form.category.errors }}
+    <div class="form__row">
+      <label for="category" class="row__label">Категорія</label>
+      <select name="category" id="category">
+        {% for category in form.category.field.queryset %}
+          <option
+            value="{{ category.id }}"
+            {% if form.category.value|stringformat:"s" == category.id|stringformat:"s" %}
+              selected
+            {% endif %}
+          >
+            {{ category.name }}
+          </option>
+        {% endfor %}
+      </select>
+    </div>
+    <input type="submit" value="Оновити кімнату">
+  </form>
+{% endblock content %}

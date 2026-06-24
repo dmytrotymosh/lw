@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block title %}Update room{% endblock title %}
+{% block content %}
+<form action="/guests/update/{{ id }}/" method="post" class="form">
+  {% csrf_token %}
+  {{ form.name.errors }}
+  <div class="form__row">
+    <label for="name" class="row__label">Ім'я</label>
+    <input type="text" name="name" id="name" value="{{ form.name.value|default_if_none:'' }}">
+  </div>
+  {{ form.surname.errors }}
+  <div class="form__row">
+    <label for="surname" class="row__label">Прізвище</label>
+    <input type="text" name="surname" id="surname" value="{{ form.surname.value|default_if_none:'' }}">
+  </div>
+  {{ form.phone.errors }}
+  <div class="form__row">
+    <label for="phone" class="row__label">Телефон</label>
+    <input type="phone" name="phone" id="phone" value="{{ form.phone.value|default_if_none:'' }}">
+  </div>
+  {{ form.email.errors }}
+  <div class="form__row">
+    <label for="email" class="row__label">Електронна пошта</label>
+    <input type="email" name="email" id="email" value="{{ form.email.value|default_if_none:'' }}">
+  </div>
+  {{ form.passport_number.errors }}
+  <div class="form__row">
+    <label for="passport_number" class="row__label">Номер паспорту</label>
+    <input type="text" name="passport_number" id="passport_number" 
+    value="{{ form.passport_number.value|default_if_none:'' }}">
+  </div>
+  <input type="submit" value="Оновити особу">
+</form>
+{% endblock content %}

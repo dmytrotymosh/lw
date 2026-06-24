@@ -1,0 +1,46 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'styles/main.css' %}">
+    <title>{% block title %}Default title{% endblock %}</title>
+</head>
+<body>
+	<div class="container">
+		<header class="header">
+			<nav class="navigation">
+				<ul class="navigation__list">
+					{% if user.role == "ADMIN" %}
+					<li class="navigation__item">
+						<a href="/categories/" class="navigation__link">Категорії кімнат</a>
+					</li>
+					{% else %}
+					<li class="navigation__item">
+						<a href="/guests/" class="navigation__link">Люди</a>
+					</li>
+					<li class="navigation__item">
+						<a href="/rooms/" class="navigation__link">Кімнати</a>
+					</li>
+					<li class="navigation__item">
+						<a href="/bookings/" class="navigation__link">Бронювання</a>
+					</li>
+					<li class="navigation__item">
+						<a href="/events/" class="navigation__link">Події</a>
+					</li>
+					{% endif %}
+					<li class="navigation__item">
+							<form method="post" action="{% url 'logout' %}">
+								{% csrf_token %}
+								<button type="submit">Logout</button>
+							</form>
+					</li>
+				</ul>
+			</nav>
+		</header>
+		{% block content %}
+		{% endblock content %}
+	</div>
+</body>
+</html>

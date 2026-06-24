@@ -1,0 +1,21 @@
+.addPostForm {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  border: 1px solid black;
+  border-radius: 10px;
+}
+
+.formRow {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.addPostForm select,
+.addPostForm input,
+.addPostForm textarea {
+  padding: 10px;
+  font-size: 16px;
+}

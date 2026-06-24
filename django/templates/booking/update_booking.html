@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}Update room{% endblock title %}
+{% block content %}
+<form action="/bookings/update/{{ id }}/" method="post" class="form">
+  {% csrf_token %}
+  <div class="form__row">
+    <label for="id_guest" class="row__label">Гість</label>
+    {{ form.guest }}
+  </div>
+  <div class="form__row">
+    <label for="id_room" class="row__label">Кімната</label>
+    {{ form.room }}
+  </div>
+  <div class="form__row">
+    <label for="id_status" class="row__label">Статус</label>
+    {{ form.status }}
+  </div>
+  <div class="form__row">
+    <label for="id_start_date" class="row__label">Заселення</label>
+    {{ form.start_date }}
+  </div>
+  <div class="form__row">
+    <label for="id_end_date" class="row__label">Виїзд</label>
+    {{ form.end_date }}
+  </div>
+  <input type="submit" value="Оновити бронювання">
+</form>
+{% if error_message %}
+  <p>{{ error_message }}</p>
+{% endif %}
+{% endblock content %}

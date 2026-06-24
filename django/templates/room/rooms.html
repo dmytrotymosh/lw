@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% load mathfilters %}
+{% block title %}Приміщення{% endblock title %}
+{% block content %}
+  <form action="/rooms/" method="post" class="form">
+    {% csrf_token %}
+    {{ form.number.errors }}
+    <div class="form__row">
+      <label for="number" class="row__label">Номер</label>
+      <input type="number" name="number" id="number" value="{{ form.number.value|default_if_none:'' }}">
+    </div>
+    {{ form.category.errors }}
+    <div class="form__row">
+      <label for="category" class="row__label">Категорія</label>
+      <select name="category" id="category">
+        {% for category in form.category.field.queryset %}
+          <option
+            value="{{ category.id }}"
+            {% if form.category.value|stringformat:"s" == category.id|stringformat:"s" %}
+              selected
+            {% endif %}
+          >
+            {{ category.name }}
+          </option>
+        {% endfor %}
+      </select>
+    </div>
+    <input type="submit" value="Додати кімнату">
+  </form>
+  <table class="data">
+    <tr>
+      <th>Номер</th>
+      <th>Категорія</th>
+      <th colspan="2">Дії</th>
+    </tr>
+  {% for room in rooms %}
+    <tr>
+      <td>
+        {{ room.number }}
+      </td>
+      <td>
+        {{ room.category }}
+      </td>
+      <td>
+        <form action="/rooms/delete/{{ room.id }}/" method="post" style="display:inline;">
+          {% csrf_token %}
+          <button type="submit">Видалити</button>
+        </form>
+      </td>
+      <td>
+        <button type="button">
+          <a href="/rooms/update/{{ room.id }}">Оновити</a>
+        </button>
+      </td>
+    </tr>
+  {% endfor %}
+  </table>
+{% endblock content %}

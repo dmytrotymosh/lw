@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block title %}Категорії кімнат{% endblock title %}
+{% block content %}
+  <form action="/categories/" method="post" class="form">
+    {% csrf_token %}
+    <div class="form__row">
+      <label for="id_name" class="row__label">Назва</label>
+      {{ form.name }}
+    </div>
+    <div class="form__row">
+      <label for="id_price_per_day" class="row__label">Ціна за добу</label>
+      {{ form.price_per_day }}
+    </div>
+    <div class="form__row">
+      <label for="id_capacity" class="row__label">Місткість</label>
+      {{ form.capacity }}
+    </div>
+    <input type="submit" value="Додати категорію">
+  </form>
+  <table class="data">
+    <tr>
+      <th>
+        Назва
+      </th>
+      <th>
+        Ціна за добу
+      </th>
+      <th>
+        Місткість
+      </th>
+      <th colspan="2">
+        Дії
+      </th>
+    </tr>
+  {% for category in categories %}
+    <tr>
+      <td>
+        {{ category.name }}
+      </td>
+      <td>
+        {{ category.price_per_day }}
+      </td>
+      <td>
+        {{ category.capacity }}
+      </td>
+      <td class="actions">
+        <form action="/categories/delete/{{ category.id }}/" method="post" style="display:inline;">
+          {% csrf_token %}
+          <button type="submit">Видалити</button>
+        </form>
+      </td>
+      <td class="actions">
+        <button type="button">
+          <a href="/categories/update/{{ category.id }}">Оновити</a>
+        </button>
+      </td>
+    </tr>
+  {% endfor %}
+  </table>
+{% endblock content %}

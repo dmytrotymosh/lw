@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% block title %}Події{% endblock title %}
+{% block content %}
+  <form action="/events/" method="post" class="form">
+    {% csrf_token %}
+    <div class="form__row">
+      <label for="id_direction" class="row__label">Напрям</label>
+      {{ form.direction }}
+    </div>
+    <div class="form__row">
+      <label for="id_booking" class="row__label">Бронювання</label>
+      {{ form.booking }}
+    </div>
+    <input type="submit" value="Додати подію">
+  </form>
+  <table class="data">
+    <tr>
+      <th>
+        Бронювання
+      </th>
+      <th>
+        Особа
+      </th>
+      <th>
+        Напрям
+      </th>
+      <th>
+        Дата
+      </th>
+      <th colspan="2">
+        Дії
+      </th>
+    </tr>
+  {% for event in events %}
+    <tr>
+      <td>
+        {{ event.booking }}
+      </td>
+      <td>
+        {{ event.booking.guest.name }}
+        {{ event.booking.guest.surname }}
+      </td>
+      <td>
+        {{ event.get_direction_display }}
+      </td>
+      <td>
+        {{ event.timestamp|date:"d.m.Y H:i" }}
+      </td>
+      <td class="actions">
+        <form action="/events/delete/{{ event.id }}/" method="post" style="display:inline;">
+          {% csrf_token %}
+          <button type="submit">Видалити</button>
+        </form>
+      </td>
+    </tr>
+  {% endfor %}
+  </table>
+{% endblock content %}

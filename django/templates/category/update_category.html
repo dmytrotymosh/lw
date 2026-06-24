@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Категорії кімнат{% endblock title %}
+{% block content %}
+  <form action="/categories/update/{{ id }}/" method="post" class="form">
+    {% csrf_token %}
+    <div class="form__row">
+      <label for="id_name" class="row__label">Назва</label>
+      {{ form.name }}
+    </div>
+    <div class="form__row">
+      <label for="id_price_per_day" class="row__label">Ціна за добу</label>
+      {{ form.price_per_day }}
+    </div>
+    <div class="form__row">
+      <label for="id_capacity" class="row__label">Місткість</label>
+      {{ form.capacity }}
+    </div>
+    <input type="submit" value="Оновити категорію">
+  </form>
+{% endblock content %}
